@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Surat Cinta Dari Ata</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #ffd1dc;
+      --bg2: #ffe6f0;
+      --accent: #ff5c8a;
+      --text: #ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(120deg,var(--bg1), var(--bg2));
+      overflow:hidden;
+    }
+
+    /* main content */
+    .container{
+      text-align:center;
+      padding:3rem 2rem;
+      position:relative;
+      z-index:2;
+      backdrop-filter: blur(6px) saturate(1.1);
+      border-radius:18px;
+      box-shadow: 0 8px 30px rgba(255,92,138,0.12);
+      max-width:900px;
+      margin:1rem;
+    }
+
+    .typewriter{
+      color:var(--text);
+      font-weight:600;
+      font-size:clamp(24px,6vw,52px);
+      line-height:1.05;
+      letter-spacing:0.6px;
+      word-break:break-word;
+    }
+
+    .cursor{
+      display:inline-block;
+      width:2px;
+      height:1.05em;
+      background:var(--text);
+      margin-left:8px;
+      vertical-align:middle;
+      animation: blink 700ms steps(1) infinite;
+    }
+    @keyframes blink{50%{opacity:0}}
+
+    /* pulsing heart logo */
+    .pulse-heart{
+      width:140px;
+      height:140px;
+      margin:1.25rem auto 0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:3;
+      transition: transform 220ms ease;
+    }
+    .pulse-heart svg{width:100%;height:100%; transform-origin:center; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.12));}
+
+    .pulse-heart.pulse{
+      transform: scale(1.12);
+      transition: transform 140ms ease;
+    }
+
+    /* floating hearts background */
+    .hearts{position:fixed; inset:0; pointer-events:none; z-index:1}
+    .heart{
+      position:absolute;
+      bottom:-60px;
+      left:50%;
+      font-size:20px;
+      will-change:transform,opacity;
+      animation: rise linear forwards;
+      transform-origin:center;
+      opacity:0.9;
+    }
+    @keyframes rise{
+      to{ transform:translateY(-120vh) rotate(360deg); opacity:0 }
+    }
+
+    /* controls */
+    .controls{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+      margin-top:1rem;
+    }
+    .btn{
+      background:transparent;
+      border:2px solid rgba(255,255,255,0.25);
+      color:var(--text);
+      padding:8px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn:focus{outline:3px solid rgba(255,92,138,0.18)}
+    .volume{width:140px}
+
+    /* small footer hint */
+    .hint{ margin-top:1rem; color:rgba(255,255,255,0.9); font-size:14px }
+
+    /* responsive tweaks */
+    @media (max-width:420px){
+      .pulse-heart{width:110px;height:110px}
+      .volume{width:100px}
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true"></div>
+
+  <main class="container" role="main">
+    <h1 id="typewriter" class="typewriter" aria-live="polite" aria-atomic="true"></h1><span class="cursor" aria-hidden="true"></span>
+
+    <div class="pulse-heart" id="heartLogo" aria-hidden="true">
+      <!-- Cute SVG heart logo -->
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1">
+            <stop offset="0" stop-color="#ff9bb8" />
+            <stop offset="1" stop-color="#ff5c8a" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#g)" d="M12 21s-7.5-4.8-9.2-7.1C.9 11.8 2.1 7.9 5.8 6c2-1.1 4.2-.4 5.2 1.1.95-1.5 3.1-2.2 5.2-1.1 3.7 1.9 4.9 5.8 2.9 7.9C19.5 16.2 12 21 12 21z"/>
+      </svg>
+    </div>
+
+    
+    <div class="controls" role="region" aria-label="Audio controls">
+      <button class="btn" id="playBtn" aria-pressed="false">Play Music</button>
+      <input class="volume" id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"/>
+      <button class="btn" id="muteBtn" aria-pressed="false">Mute</button>
+    </div>
+
+    <div class="hint"> sebenernya udah kagum dari lama tapi baru berani ngomong :></div>
+  </main>
+
+  
+  
+
+<audio id="bgAudio" src="assets/audio/lagunembak.mp3" type="audio/mpeg" preload="auto"></audio>
+
+
+  <script>
+    
+    const message = "i have crush on you, serius dah ini mah ga boong."; 
+    const typingSpeed = 100; // ms per karakter
+    const el = document.getElementById('typewriter');
+    let idx = 0;
+    function type(){
+      if(idx < message.length){
+        el.textContent += message.charAt(idx);
+        idx++;
+        setTimeout(type, typingSpeed);
+      }
+    }
+    setTimeout(type, 600);
+
+    // ========== floating hearts ==========
+    const heartsContainer = document.querySelector('.hearts');
+    function createHeart(){
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤️';
+      const size = Math.random() * 36 + 12; // 12px - 48px
+      heart.style.fontSize = size + 'px';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 6 + 5) + 's';
+      heart.style.opacity = (Math.random() * 0.5 + 0.5).toString();
+      heart.style.transform = `translateY(0) rotate(${Math.random()*60 - 30}deg)`;
+      heartsContainer.appendChild(heart);
+      setTimeout(()=> heart.remove(), 12000);
+    }
+    for(let i=0;i<6;i++) setTimeout(createHeart, i*250);
+    const heartInterval = setInterval(createHeart, 800);
+    setTimeout(()=> clearInterval(heartInterval), 30000);
+
+    // ========== audio controls + simple beat sync using Web Audio API ========
+    const audio = document.getElementById('bgAudio');
+    const playBtn = document.getElementById('playBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const volumeSlider = document.getElementById('volume');
+    const heartLogo = document.getElementById('heartLogo');
+
+    // set initial volume
+    audio.volume = parseFloat(volumeSlider.value);
+
+    // user interaction required to start audio on many browsers
+    playBtn.addEventListener('click', async () => {
+      if(audio.paused){
+        try{
+          await audio.play();
+          playBtn.textContent = 'Pause Music';
+          playBtn.setAttribute('aria-pressed','true');
+          startAnalyser();
+        }catch(e){
+          console.warn('Playback prevented:', e);
+        }
+      } else {
+        audio.pause();
+        playBtn.textContent = 'Play Music';
+        playBtn.setAttribute('aria-pressed','false');
+        stopAnalyser();
+      }
+    });
+
+    muteBtn.addEventListener('click', ()=>{
+      audio.muted = !audio.muted;
+      muteBtn.textContent = audio.muted ? 'Unmute' : 'Mute';
+      muteBtn.setAttribute('aria-pressed', String(audio.muted));
+    });
+
+    volumeSlider.addEventListener('input', ()=>{
+      audio.volume = parseFloat(volumeSlider.value);
+    });
+
+    // Web Audio API analyser for simple beat detection
+    let audioCtx, analyser, source, dataArray, rafId;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function startAnalyser(){
+      if(prefersReduced) return; // respect reduced motion
+      if(!audioCtx){
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        source = audioCtx.createMediaElementSource(audio);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+      }
+      tick();
+    }
+
+    function stopAnalyser(){
+      if(rafId) cancelAnimationFrame(rafId);
+      if(heartLogo) heartLogo.classList.remove('pulse');
+    }
+
+    // simple energy-based pulse
+    function tick(){
+      analyser.getByteFrequencyData(dataArray);
+      // compute average amplitude
+      let sum = 0;
+      for(let i=0;i<dataArray.length;i++) sum += dataArray[i];
+      const avg = sum / dataArray.length; // 0 - 255
+
+      // threshold and smoothing
+      if(avg > 50) { // tweak threshold if too sensitive
+        heartLogo.classList.add('pulse');
+        setTimeout(()=> heartLogo.classList.remove('pulse'), 160);
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    // accessibility: pause audio when page hidden
+    document.addEventListener('visibilitychange', ()=>{
+      if(document.hidden && !audio.paused){
+        audio.pause();
+        playBtn.textContent = 'Play Music';
+        playBtn.setAttribute('aria-pressed','false');
+      }
+    });
+
+    // prefers-reduced-motion fallback
+    if(prefersReduced){
+      // stop heavy animations
+      document.querySelectorAll('.heart').forEach(h=> h.style.animation = 'none');
+      heartLogo.style.transition = 'none';
+    }
+  </script>
+</body>
+</html>
